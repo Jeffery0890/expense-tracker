@@ -1,0 +1,31 @@
+<div
+  class="card h-100"
+  [class.border-danger]="isHighExpense"
+  [class.border-secondary]="!isHighExpense"
+>
+  <div class="card-body">
+    <div class="d-flex justify-content-between align-items-start">
+      <h5 class="card-title mb-1">{{ expense.title }}</h5>
+      <span class="badge" [style.background-color]="categoryColor">
+        {{ expense.category }}
+      </span>
+    </div>
+
+    <p
+      class="fs-4 fw-bold mt-2"
+      [class.text-danger]="isHighExpense"
+      [class.text-success]="!isHighExpense"
+    >
+      {{ expense.amount | currency }}
+    </p>
+
+    @if (isHighExpense) {
+      <small class="text-danger">⚠ High expense</small>
+    }
+
+    <div class="d-flex gap-2 mt-3">
+      <button class="btn btn-sm btn-danger" (click)="onDelete()">Delete</button>
+      <a class="btn btn-sm btn-secondary" [routerLink]="['/edit', expense.id]">Edit</a>
+    </div>
+  </div>
+</div>
